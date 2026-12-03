@@ -4,19 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minimal Bookmarks</title>
-
-    <style>
-
-        body {
-          font-family: monospace; max-width: 600px; margin: 40px auto; padding: 0 20px; background: #fafafa; color: #333; }
-        form{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
-        input, textarea, button { padding: 8px; font-family: monospace; border: 1px solid #ccc;}
-        button { background: #000; color: #fff; cursor: pointer; font-weight: bold;}
-        button:hover { background: #333}
-
-        .bookmark-item { background: #fff; border: 1px solid #ddd; padding: 15px; margin-top:15px; border-left: 4px solid #000;}
-        
-    </style>
+    <link rel="stylesheet" href="style.css">
 
 </head>
 
@@ -33,7 +21,7 @@
     
     {% for bookmark in bookmarks %}
      <div style="background: #fff; border: 1px solid #ddd; padding: 15px; border-left: 4px solid #000; position:relative;">
-         <form action="/delete/{{ bookmark.id }}" method="post" style="margin: 0; position: absolute; right: 15px;" onsubmit="return confirm;">
+         <form action="/delete/{{ bookmark.id }}" method="post" style="margin: 0; position: absolute; right: 15px;" onsubmit="return confirm('Are you sure !!');">
            <button type="submit" style="background: none; color: red; border: none; padding :0 ; cursor: pointer; font-size: 12px;"> Delete </button>
          </form>
 
@@ -42,6 +30,7 @@
                 {{ bookmark.title }}
             </a>
         </strong>
+        
         {% if bookmark.notes %}
            <p style="margin: 8px 0 0 0; color: #666; font-size: 13px; font-style: italic;"> -{{ bookmark.notes }}
            </p>

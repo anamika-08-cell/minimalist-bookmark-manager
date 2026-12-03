@@ -1,0 +1,36 @@
+body {
+        font-family: monospace;
+        max-width: 600px;
+        margin: 40px auto; 
+        padding: 0 20px; 
+        background: #fafafa; 
+        color: #333; 
+    
+    }
+
+form {  display: flex; 
+        flex-direction: column; 
+        gap: 10px; 
+        margin-bottom: 30px; 
+      }
+
+input, textarea, button {  padding: 8px;
+                            font-family: monospace; 
+                            border: 1px solid #ccc;
+                        }
+
+button { background: #000;
+        color: #fff; 
+        cursor:  pointer; 
+        font-weight: bold;
+    }
+
+button:hover { background: #333
+        }
+
+.bookmark-item { background: #fff; 
+    border: 1px solid #ddd; 
+    padding: 15px;
+    margin-top:15px;
+    border-left: 4px solid #000;
+    }
