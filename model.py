@@ -7,12 +7,12 @@ from sqlalchemy.orm import sessionmaker
 #database ki file ka rasta.(local SQL file)
 DATABASE_URL = "sqlite:///./bookmarks.db"
 
-#engine of database.
+#engine of database. means ek time pe ek hi thread changes kr sakta hai.
 engine = create_engine(DATABASE_URL, connect_args={
     "check_same_thread": False
 })
 
-#database ka connection sambhalne ke liye.
+#database ka connection sambhalne ke liye. changes ko auto ram se databse mai save na kare  isliye autoflash false hai.
 SessionLocal = sessionmaker(autocommit = False, autoflush = False, bind = engine)
 
 #base class jisse hamara model banega.
@@ -26,8 +26,16 @@ class Bookmark(Base):
     url = Column(String(500), nullable=False)
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
-                                         #automatic time stamp hai.
-                                         
-#debugging ke liye hai.
+                                         #automatic time stamp hai. lmada ki vajah se date time har bookmark ke save hone ke dauran chalta hai
+
+
+
+class User(Base):
+    __tablename__ = "users" 
+
+    id = Column(Integer,primary_key=True)    
+    username = Column(String(100), nullable=False)  
+    password_hash =                                 
+#debugging ke liye hai. database records ko insano ke dekhane layak  banata hai.
     def __repr__(self):
         return f'<Bookmark {self.title}>'

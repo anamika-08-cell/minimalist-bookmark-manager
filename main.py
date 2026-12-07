@@ -6,12 +6,16 @@ from fastapi.templating import Jinja2Templates
 from model import Base, engine, SessionLocal, Bookmark
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
+from fastapi.staticfiles import StaticFiles
+from urllib.parse import quote
 
 #auto database table create ho jayegi.
 Base.metadata.create_all(bind = engine)
 
 #fast api initiate.
 app = FastAPI()
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # jinja2 templates ko configur krna.
 # all html page in templates folder.
@@ -27,24 +31,23 @@ def get_db():
 
 #homepage route.
 @app.get("/")
-def read_root(request: Request, db: Session = Depends(get_db)):
-  msg = None
-  try:
+def read_root(request: Request,msg: str = None ,db: Session = Depends(get_db)):
+    try:
       bookmarks = db.query(Bookmark).order_by(Bookmark.id.desc()).all()
       #html file ko render krna ya dikhana.
 
-  except SQLAlchemyError as e:
-    print(f"Database Fetch Error: {e}")
+    except SQLAlchemyError as e:
+     print(f"Database Fetch Error: {e}")
     bookmarks = [ ]
     msg = "facing problem to load data from database."
 
-  if not msg:
+    if not msg:
       msg = "Welcome to Bookmark store & fill your life with happiness!"
 
-  return templates.TemplateResponse(request, name = "index.html"  ,context = {
+    return templates.TemplateResponse(request, name = "index.html",context = {
             "request": request,
             "bookmarks": bookmarks,
-            "msg": msg
+            "msg": msg,
         })
 
 # form data collection.
@@ -71,11 +74,13 @@ def add_bookmark(title:str = Form(...), url : str = Form(...), notes :str = Form
     except SQLAlchemyError as e:
         db.rollback()
         print(f"database insert error: {e}")
-        return RedirectResponse(url=" /?msg = Could not save book mark. database error.", status_code=303)
+        error_msg = quote("Could not save book mark. Database error.")
+        return RedirectResponse(url=f"/?msg={error_msg}", status_code=303)
 
     except Exception as e:
         print(f"Unexpected Error: {e}")
-        return RedirectResponse(url="/?msg = Something went wrong please try again.", status_code=303)
+        error_msg = quote("Something went wrong please try again")
+        return RedirectResponse(url=f"/?msg={error_msg}", status_code=303)
 
 @app.post("/delete/{bookmark_id}")
 def delete_bookmark(bookmark_id:int, db: Session = Depends(get_db)):
