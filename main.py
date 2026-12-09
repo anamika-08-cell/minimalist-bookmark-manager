@@ -1,6 +1,6 @@
 #fastapi & jinja2 ko aaps mai jodenge...
 
-from fastapi import FastAPI, Request,Depends, Form 
+from fastapi import FastAPI, Request,Depends, Form
 from fastapi.responses import RedirectResponse 
 from fastapi.templating import Jinja2Templates
 from model import Base, engine, SessionLocal, Bookmark
@@ -8,6 +8,13 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from fastapi.staticfiles import StaticFiles
 from urllib.parse import quote
+from passlib.context import CryptoContext
+
+#pswd hashing
+pwd_context = CryptoContext(schemes=['bcrypt'], deprecated='auto')
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
 
 #auto database table create ho jayegi.
 Base.metadata.create_all(bind = engine)
@@ -21,7 +28,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # all html page in templates folder.
 templates = Jinja2Templates(directory = "templates")
 
-#Dependency Injection.
+#Dependency Injection. ye databse connection ko kholta and band krta h.
 def get_db():
     db = SessionLocal()
     try:
@@ -38,8 +45,8 @@ def read_root(request: Request,msg: str = None ,db: Session = Depends(get_db)):
 
     except SQLAlchemyError as e:
      print(f"Database Fetch Error: {e}")
-    bookmarks = [ ]
-    msg = "facing problem to load data from database."
+     bookmarks = [ ]
+     msg = "facing problem to load data from database."
 
     if not msg:
       msg = "Welcome to Bookmark store & fill your life with happiness!"
@@ -100,6 +107,12 @@ def delete_bookmark(bookmark_id:int, db: Session = Depends(get_db)):
   except Exception as e:
       print(f"Unexpected Delete Error :{e}")
       return RedirectResponse(url="/", status_code=303)
+
+
+@app.get("/register")
+def register_user(username, password):
+    if  username == username
+
 
 if __name__ == "__main__":
     import uvicorn
