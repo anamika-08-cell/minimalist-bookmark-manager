@@ -1,3 +1,4 @@
+/* index.html css */
 body {
         font-family: monospace;
         max-width: 600px;
@@ -35,12 +36,15 @@ button:hover { background: #333
     border-left: 4px solid #000;
     }
 
+/* login page */
 @import url('https://fonts.googleapis.com/css?family=Montserrat|Poppins&display=swap');
 
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
 }
 
 .bg-img{
@@ -221,3 +225,179 @@ input[type="submit"]:hover{
 .signup a:hover{
     text-decoration: underline;
 }
+
+/* sign-up page */
+
+body{
+     background-image: url('https://images.unsplash.com/photo-1508402476522-c77c2fa4479d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'); 
+     background-size: cover;
+     background-position: center; 
+     background-repeat: repeat;
+     background-attachment: fixed;
+     display: flex;
+     flex-direction: column;
+     justify-content: center;
+     min-height: 100vh;
+     padding: 20px;
+ } 
+
+ header h2{
+    margin-bottom: 20px;
+    color:#ccc;
+    font-size: 26px;
+ }
+
+ .content {
+    background-color: rgba(60, 71, 95, 0.75); /* dark blue color */
+    backdrop-filter: blur(10px); /* blur the background  */
+    border: 1px solid rgba(13, 7, 7, 0.928); /* fade white border  */
+    border-radius: 15px; 
+    padding: 30px;
+    color: #ffffff; 
+    height:800px;
+}
+
+form {
+    background-color: #1e3d50;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 380px;
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+    font-size: 15px;
+    font-weight: bold;
+    color: #f3eaea;
+    display: inline-block;
+    margin-bottom: 8px;
+} 
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #090b15;
+}
+
+input[type="checkbox"] {
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #222942;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #3348af;
+    
+}
+
+label[for="terms"] {
+    font-weight: normal;
+    font-size: 13px;
+}
+
+.terms-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px; 
+    text-align: left;
+    /* margin: 15px 0; */
+}
+
+.terms-row a {
+    color: #00e5ff; 
+    text-decoration: none;
+    font-weight: 600;
+}
+
+body > div p {
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 10px;
+}
+
+button[type="button"] {
+    padding: 10px 20px;
+    margin: 0 5px;
+    border: 1px solid #cccccc;
+    background-color: #ffffff;
+    color: #333333;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button[type="button"]:hover {
+    background-color: #f39393;
+}
+
+a {
+    color: #3fbcd2;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+#text{
+    color: #faf3fa;
+}
+#longTxt {
+    color:#ffffff;
+}
+
+/* home - page */
+body {
+    background-image:url("bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  color: #00d4ff; 
+}
+
+
+

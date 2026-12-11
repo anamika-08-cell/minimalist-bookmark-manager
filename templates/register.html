@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp Page</title>
+     <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="content">
+        <header>
+            <h2>Create Account</h2>
+        </header>
+            <form action="/signup" method="POST">
+            
+        
+            <div>
+                <label for="username">Username:</label><br>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+        
+
+        
+            <div>
+                <label for="email">Email Address:</label><br>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+        
+
+        
+            <div>
+                <label for="password">Create Password:</label><br>
+                <input type="password" id="password" name="password" placeholder="Create a new password" required>
+            </div>
+        
+
+        
+            <div>
+                <label for="confirm_password">Confirm Password:</label><br>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required>
+            </div>
+           
+
+        
+            <div class="terms-row">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">I agree to the <a href="/terms">Terms & Conditions</a> and Privacy Policy</label>
+            </div>
+           
+
+        
+            <div >
+                <button type="submit">Create Account</button>
+            </div>
+
+        </form>
+
+       
+
+        <div>
+            <p id = "text">Or sign up with</p>
+            <button type="button">Google</button>
+            <button type="button">GitHub</button>
+        </div>
+
+       
+
+    
+        <div>
+            <p id ="longTxt">Already have an account? <a href="/login">Login</a></p>
+        </div>
+
+   </div> 
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

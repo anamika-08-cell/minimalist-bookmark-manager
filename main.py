@@ -8,13 +8,13 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from fastapi.staticfiles import StaticFiles
 from urllib.parse import quote
-from passlib.context import CryptoContext
+# from passlib.context import CryptoContext
 
 #pswd hashing
-pwd_context = CryptoContext(schemes=['bcrypt'], deprecated='auto')
+# pwd_context = CryptoContext(schemes=['bcrypt'], deprecated='auto')
 
-def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+# def hash_password(password: str) -> str:
+#     return pwd_context.hash(password)
 
 #auto database table create ho jayegi.
 Base.metadata.create_all(bind = engine)
@@ -47,11 +47,11 @@ def read_root(request: Request,msg: str = None ,db: Session = Depends(get_db)):
      print(f"Database Fetch Error: {e}")
      bookmarks = [ ]
      msg = "facing problem to load data from database."
-
+    print("request is sent")
     if not msg:
       msg = "Welcome to Bookmark store & fill your life with happiness!"
 
-    return templates.TemplateResponse(request, name = "index.html",context = {
+    return templates.TemplateResponse(request, name = "home.html",context = {
             "request": request,
             "bookmarks": bookmarks,
             "msg": msg,
@@ -80,6 +80,9 @@ def add_bookmark(title:str = Form(...), url : str = Form(...), notes :str = Form
 
     except SQLAlchemyError as e:
         db.rollback()
+        
+# def hash_password(password: str) -> str:
+#     return pwd_context.hash(password)
         print(f"database insert error: {e}")
         error_msg = quote("Could not save book mark. Database error.")
         return RedirectResponse(url=f"/?msg={error_msg}", status_code=303)
@@ -109,9 +112,9 @@ def delete_bookmark(bookmark_id:int, db: Session = Depends(get_db)):
       return RedirectResponse(url="/", status_code=303)
 
 
-@app.get("/register")
-def register_user(username, password):
-    if  username == username
+# @app.get("/register")
+# def register_user(username, password):
+#     if  username == username
 
 
 if __name__ == "__main__":
