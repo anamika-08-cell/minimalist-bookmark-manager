@@ -85,9 +85,6 @@ def add_bookmark(title:str = Form(...), url : str = Form(...), notes :str = Form
 
     except SQLAlchemyError as e:
         db.rollback()
-        
-# def hash_password(password: str) -> str:
-#     return pwd_context.hash(password)
         print(f"database insert error: {e}")
         error_msg = quote("Could not save book mark. Database error.")
         return RedirectResponse(url=f"/?msg={error_msg}", status_code=303)
@@ -97,6 +94,8 @@ def add_bookmark(title:str = Form(...), url : str = Form(...), notes :str = Form
         error_msg = quote("Something went wrong please try again")
         return RedirectResponse(url=f"/?msg={error_msg}", status_code=303)
 
+
+#deletion route
 @app.post("/delete/{bookmark_id}")
 def delete_bookmark(bookmark_id:int, db: Session = Depends(get_db)):
 
@@ -117,9 +116,72 @@ def delete_bookmark(bookmark_id:int, db: Session = Depends(get_db)):
       return RedirectResponse(url="/", status_code=303)
 
 
-# @app.get("/register")
-# def register_user(username, password):
-#     if  username == username
+# sign up route
+@app.get("/signup")
+@app.get("/register")
+def get_signup(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name='register.html',
+        context={'request':request}
+    )
+
+#after form submission we need to save data.
+@app.post("/register")
+def resiter_user(  
+    username: str = Form(...),
+    email:str = Form(...),
+    password:str = Form(...),
+    confirm_password:str = Form(...),
+    db: Session = Depends(get_db)
+ ):
+    username = username.strip()
+    email = email.strip().lower()
+
+    #pswd check
+    if password != confirm_password:
+        error_msg = quote("Passwords do not match!")
+        return RedirectResponse(url=f"/register?msg={error_msg}", status_code=303)
+
+    try: 
+        #what if email and name is already registered.
+        existing_user = db.query(User).filter(
+            (User.email == email)| (User.username == username)
+        ).first()
+
+        if existing_user:
+            error_msg = quote("username and email already registered!!")
+            return RedirectResponse(url=f"/register?msg={error_msg}", status_code=303)
+
+        #password hashed and saved in databse.
+        hashed_pwd = hash_password(password)
+        new_user = User(username=username, email=email, password=hashed_pwd)
+        db.add(new_user)
+        db.commit()
+        db.refresh(new_user)
+
+        #redirect in login page
+        success_msg = quote("Account created successfully! please login.")
+        return RedirectResponse(url=f"/login?msg={success_msg}", status_code=303)
+
+    except SQLAlchemyError as e:
+        db.rollback()
+        print(f"registeration error : {e}")
+        error_msg = quote("Database error occured during signup.")
+        return RedirectResponse(url=f"/register?msg={error_msg}", status_code=303)
+
+
+# routing for login page.
+
+
+
+    
+    
+
+
+    
+
+
 
 
 if __name__ == "__main__":
