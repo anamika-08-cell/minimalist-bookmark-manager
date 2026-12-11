@@ -3,18 +3,23 @@
 from fastapi import FastAPI, Request,Depends, Form
 from fastapi.responses import RedirectResponse 
 from fastapi.templating import Jinja2Templates
-from model import Base, engine, SessionLocal, Bookmark
+from model import Base, engine, SessionLocal, Bookmark, User
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from fastapi.staticfiles import StaticFiles
 from urllib.parse import quote
-# from passlib.context import CryptoContext
+from passlib.context import CryptContext
 
 #pswd hashing
-# pwd_context = CryptoContext(schemes=['bcrypt'], deprecated='auto')
+pwd_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
 
-# def hash_password(password: str) -> str:
-#     return pwd_context.hash(password)
+#paswd hashing setUp
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
+
 
 #auto database table create ho jayegi.
 Base.metadata.create_all(bind = engine)
